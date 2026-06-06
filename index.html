@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Refaire Archive — Wearable textile art and bead work by Noa Omane. NYC." />
+  <title>Refaire Archive</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      background-color: var(--ink);
+    }
+    .hero__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.85;
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,26,24,0.7) 0%, rgba(26,26,24,0.1) 50%, transparent 100%);
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: var(--space-lg) var(--space-md);
+      color: var(--cream);
+    }
+    .hero__eyebrow { color: rgba(242,239,233,0.6); margin-bottom: var(--space-xs); }
+    .hero__title { font-size: clamp(4rem, 10vw, 8rem); font-weight: 300; line-height: 0.95; color: var(--cream); margin-bottom: var(--space-sm); }
+    .hero__sub { font-size: 0.8rem; letter-spacing: 0.08em; color: rgba(242,239,233,0.7); }
+
+    .intro { padding: var(--space-xl) 0; }
+    .intro__inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); align-items: start; }
+    .intro__text h2 { margin-bottom: var(--space-md); }
+    .intro__text p { color: var(--ink-light); font-size: 0.875rem; line-height: 1.8; max-width: 48ch; }
+    .intro__text p + p { margin-top: var(--space-sm); }
+    .intro__links { display: flex; flex-direction: column; gap: var(--space-sm); padding-top: var(--space-md); }
+    .intro__link { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-sm) 0; border-bottom: 1px solid var(--cream-dark); font-family: var(--font-serif); font-size: 1.25rem; transition: opacity var(--duration) var(--ease); }
+    .intro__link:hover { opacity: 0.5; }
+    .intro__link span { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-ghost); }
+
+    @media (max-width: 768px) {
+      .intro__inner { grid-template-columns: 1fr; gap: var(--space-lg); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav nav--transparent">
+    <a href="index.html" class="nav__logo">Refaire Archive</a>
+    <ul class="nav__links">
+      <li><a href="archive.html"    class="nav__link">Archive</a></li>
+      <li><a href="series.html"     class="nav__link">The Series</a></li>
+      <li><a href="commission.html" class="nav__link">Commission</a></li>
+      <li><a href="about.html"      class="nav__link">About</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page" style="padding-top:0;">
+    <section class="hero">
+      <!--
+        HERO IMAGE: Use the B&W editorial shot (the beaded top, motion blur).
+        Save as: images/hero.jpg
+        Compress to under 500KB before uploading.
+      -->
+      <img src="images/hero.jpg" alt="Refaire Archive" class="hero__img" />
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow label">New York City</p>
+        <h1 class="hero__title">Refaire<br>Archive</h1>
+        <p class="hero__sub">Wearable textile art by Noa Omane</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="container">
+        <div class="intro__inner">
+          <div class="intro__text">
+            <h2>The work is the archive.</h2>
+            <p>Each piece is hand-beaded over the course of months — thousands of individual glass beads placed one at a time, building images, patterns, and weight onto vintage and found garments.</p>
+            <p>Refaire Archive is the portfolio and practice of Noa Omane — NYC textile artist, costume designer, and the creator of Making a Million Dollar Wardrobe.</p>
+          </div>
+          <nav class="intro__links">
+            <a href="archive.html" class="intro__link">Archive <span>View the work →</span></a>
+            <a href="series.html"  class="intro__link">Making a Million Dollar Wardrobe <span>The series →</span></a>
+            <a href="commission.html" class="intro__link">Commission <span>Inquire →</span></a>
+            <a href="about.html"   class="intro__link">About Noa <span>Read →</span></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__logo">Refaire Archive</p>
+    <nav class="footer__links">
+      <a href="archive.html"    class="footer__link">Archive</a>
+      <a href="series.html"     class="footer__link">The Series</a>
+      <a href="commission.html" class="footer__link">Commission</a>
+      <a href="about.html"      class="footer__link">About</a>
+      <a href="https://instagram.com/refairearchive" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+      <a href="https://tiktok.com/@refairearchive" target="_blank" rel="noopener" class="footer__link">TikTok</a>
+    </nav>
+    <p class="footer__copy">© 2025 Refaire Archive. Noa Omane.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

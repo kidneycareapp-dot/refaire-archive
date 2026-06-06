@@ -1,0 +1,22 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/archive"
+  to   = "/archive.html"
+  status = 200
+
+[[redirects]]
+  from = "/commission"
+  to   = "/commission.html"
+  status = 200
+
+[[redirects]]
+  from = "/series"
+  to   = "/series.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to   = "/about.html"
+  status = 200

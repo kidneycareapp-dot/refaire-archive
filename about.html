@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Noa Omane — textile artist, costume designer, and founder of Refaire Archive." />
+  <title>About — Refaire Archive</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .about-wrap { max-width: 1100px; margin: 0 auto; padding: var(--space-xl) var(--space-md); }
+
+    /* Top: name + portrait */
+    .about-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: end;
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--cream-dark);
+      margin-bottom: var(--space-xl);
+    }
+
+    .about-top__text .label { margin-bottom: var(--space-sm); }
+    .about-top__text h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; margin-bottom: var(--space-md); }
+    .about-top__text .lead {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      line-height: 1.6;
+      color: var(--ink);
+      max-width: 44ch;
+    }
+
+    .about-top__image-wrap {
+      position: relative;
+    }
+
+    .about-top__img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Story */
+    .about-story {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .about-story__label { padding-top: 0.4rem; }
+
+    .about-story__body { display: flex; flex-direction: column; gap: var(--space-md); }
+
+    .about-story__body p {
+      font-size: 0.9rem;
+      line-height: 1.85;
+      color: var(--ink-light);
+      max-width: 58ch;
+    }
+
+    /* Second portrait */
+    .about-portrait {
+      margin-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .about-portrait__img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .about-portrait__caption {
+      font-size: 0.72rem;
+      color: var(--ink-ghost);
+      letter-spacing: 0.05em;
+      padding-top: var(--space-xs);
+      font-style: italic;
+      font-family: var(--font-serif);
+    }
+
+    /* Credits */
+    .about-credits { margin-bottom: var(--space-xl); }
+    .about-credits .label { display: block; margin-bottom: var(--space-md); }
+
+    .credit-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: baseline;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .credit-item:first-of-type { border-top: 1px solid var(--cream-dark); }
+    .credit-item__title { font-family: var(--font-serif); font-size: 1rem; }
+    .credit-item__role { font-size: 0.75rem; color: var(--ink-light); margin-top: 0.2rem; }
+    .credit-item__year { font-size: 0.7rem; color: var(--ink-ghost); white-space: nowrap; letter-spacing: 0.06em; }
+
+    /* Contact */
+    .about-contact {
+      background-color: var(--cream-dark);
+      padding: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .about-contact h3 { margin-bottom: var(--space-xs); }
+    .about-contact p { font-size: 0.82rem; color: var(--ink-light); max-width: 40ch; line-height: 1.7; }
+    .about-contact__actions { display: flex; flex-direction: column; gap: var(--space-xs); }
+
+    @media (max-width: 768px) {
+      .about-top { grid-template-columns: 1fr; }
+      .about-story { grid-template-columns: 1fr; gap: var(--space-md); }
+      .about-portrait { grid-template-columns: 1fr; }
+      .about-contact { flex-direction: column; align-items: flex-start; }
+      .about-wrap { padding: var(--space-lg) var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">Refaire Archive</a>
+    <ul class="nav__links">
+      <li><a href="archive.html"    class="nav__link">Archive</a></li>
+      <li><a href="series.html"     class="nav__link">The Series</a></li>
+      <li><a href="commission.html" class="nav__link">Commission</a></li>
+      <li><a href="about.html"      class="nav__link active">About</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page">
+    <div class="about-wrap">
+
+      <!-- Top section -->
+      <div class="about-top">
+        <div class="about-top__text">
+          <p class="label">The maker</p>
+          <h1>Noa Omane</h1>
+          <p class="lead">Textile artist. Costume designer. Bead worker. Filmmaker. New York City.</p>
+        </div>
+        <div class="about-top__image-wrap">
+          <!--
+            Portrait 1: Pink hair selfie.
+            Save as: images/about/noa-portrait.jpg
+            Compress to under 400KB.
+          -->
+          <img src="images/about/noa-portrait.jpg" alt="Noa Omane" class="about-top__img" />
+        </div>
+      </div>
+
+      <!-- Story -->
+      <div class="about-story">
+        <div class="about-story__label">
+          <p class="label">Story</p>
+        </div>
+        <div class="about-story__body">
+          <p>Refaire Archive began in 2024 — not as a plan, but as a response. When Noa's mother survived a ruptured brain aneurysm, something clarified. She needed to build something of her own. Something that could hold.</p>
+          <p>She started a vintage shop. Sourcing, curating, learning the language of old garments — what a piece carries in its construction, how a decade lives in a seam. Then she discovered hand beading. Glass seed beads, placed one at a time. What began as embellishment became the work itself. Hours, then weeks, then months per piece. The first was the butterfly top — Metamorph. After completing it, she understood what she was actually making.</p>
+          <p>Refaire Archive is now a textile art practice. Noa takes vintage and found garments and transforms them through hand beadwork — building images, motifs, and weight onto cloth that already carries history. Butterflies mid-flight. Gold armor worn as a dress. Bridal underskirts finally allowed to be seen.</p>
+          <p>She is also a trained actor, a filmmaker, and a photographer. She has studied at New York Film Academy, NYU Stonestreet, and UCLA, and is currently enrolled at The New School's Eugene Lang College — accepted with a scholarship and directed admissions — studying Culture and Media. Her work has appeared in Elle Magazine and on the sets of HBO and Netflix productions. Every bead in the Archive was placed by her hands.</p>
+        </div>
+      </div>
+
+      <!-- Portraits -->
+      <div class="about-portrait">
+        <div>
+          <!--
+            Portrait 2: B&W self-portrait wearing Metamorph.
+            Save as: images/about/noa-metamorph.jpg
+            Compress to under 400KB.
+          -->
+          <img src="images/about/noa-metamorph.jpg" alt="Noa Omane wearing Metamorph" class="about-portrait__img" />
+          <p class="about-portrait__caption">Self-portrait wearing Metamorph, No. 001 — 2024</p>
+        </div>
+        <div>
+          <!--
+            Portrait 3: Elle Magazine feature photo.
+            Save as: images/about/elle-feature.jpg
+            Compress to under 400KB.
+          -->
+          <img src="images/about/elle-feature.jpg" alt="Elle Magazine — Pre Fall 23" class="about-portrait__img" />
+          <p class="about-portrait__caption">Elle Magazine — Pre Fall '23, photographed by Siddhesh Pandey</p>
+        </div>
+      </div>
+
+      <!-- Credits -->
+      <section class="about-credits">
+        <span class="label">Selected credits &amp; recognition</span>
+
+        <div class="credit-item">
+          <div>
+            <p class="credit-item__title">Elle Magazine</p>
+            <p class="credit-item__role">Featured — "Stamp Duty: Where Stitches Meet Stories"</p>
+          </div>
+          <span class="credit-item__year">2023</span>
+        </div>
+
+        <div class="credit-item">
+          <div>
+            <p class="credit-item__title">Winning Time</p>
+            <p class="credit-item__role">HBO · Costume department</p>
+          </div>
+          <span class="credit-item__year">2022</span>
+        </div>
+
+        <div class="credit-item">
+          <div>
+            <p class="credit-item__title">Family Switch</p>
+            <p class="credit-item__role">Netflix · Costume department</p>
+          </div>
+          <span class="credit-item__year">2022</span>
+        </div>
+
+        <div class="credit-item">
+          <div>
+            <p class="credit-item__title">The New School — Eugene Lang College</p>
+            <p class="credit-item__role">Directed Admissions · Merit Scholarship · Culture and Media</p>
+          </div>
+          <span class="credit-item__year">2026</span>
+        </div>
+
+        <div class="credit-item">
+          <div>
+            <p class="credit-item__title">Refaire Archive</p>
+            <p class="credit-item__role">Founder — Textile art practice, NYC</p>
+          </div>
+          <span class="credit-item__year">2024 —</span>
+        </div>
+
+      </section>
+
+      <!-- Contact -->
+      <div class="about-contact">
+        <div>
+          <h3>Get in touch</h3>
+          <p>For commissions, rentals, press, production inquiries, or collaboration — Noa reads everything.</p>
+        </div>
+        <div class="about-contact__actions">
+          <a href="commission.html" class="btn btn--dark">Commission a piece</a>
+          <a href="https://instagram.com/refairearchive" target="_blank" rel="noopener" class="btn btn--outline">@refairearchive</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__logo">Refaire Archive</p>
+    <nav class="footer__links">
+      <a href="archive.html"    class="footer__link">Archive</a>
+      <a href="series.html"     class="footer__link">The Series</a>
+      <a href="commission.html" class="footer__link">Commission</a>
+      <a href="about.html"      class="footer__link">About</a>
+      <a href="https://instagram.com/refairearchive" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+      <a href="https://tiktok.com/@refairearchive" target="_blank" rel="noopener" class="footer__link">TikTok</a>
+    </nav>
+    <p class="footer__copy">© 2025 Refaire Archive. Noa Omane.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

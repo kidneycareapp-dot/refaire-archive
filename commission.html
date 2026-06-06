@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Commission Refaire Archive — custom beadwork and textile art by Noa Omane." />
+  <title>Commission — Refaire Archive</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .commission-wrap { max-width: 860px; margin: 0 auto; padding: var(--space-xl) var(--space-md); }
+
+    .commission-header { margin-bottom: var(--space-xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--cream-dark); }
+    .commission-header .label { margin-bottom: var(--space-sm); }
+    .commission-header h1 { margin-bottom: var(--space-md); }
+    .commission-header p { color: var(--ink-light); font-size: 0.875rem; line-height: 1.8; max-width: 52ch; }
+
+    .commission-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); margin-bottom: var(--space-xl); }
+    .commission-type { padding: var(--space-md); border: 1px solid var(--cream-dark); display: flex; flex-direction: column; gap: var(--space-sm); }
+    .commission-type__name { font-family: var(--font-serif); font-size: 1.125rem; }
+    .commission-type__price { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-ghost); }
+    .commission-type__desc { font-size: 0.8rem; color: var(--ink-light); line-height: 1.75; flex: 1; }
+    .commission-type__timeline { font-size: 0.7rem; color: var(--ink-ghost); padding-top: var(--space-xs); border-top: 1px solid var(--cream-dark); }
+
+    .commission-form-section .label { display: block; margin-bottom: var(--space-xs); }
+    .commission-form-section h2 { margin-bottom: var(--space-sm); }
+    .commission-form-section > p { font-size: 0.82rem; color: var(--ink-light); max-width: 48ch; line-height: 1.75; margin-bottom: var(--space-lg); }
+
+    .commission-form { display: flex; flex-direction: column; gap: var(--space-md); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+
+    .type-select { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xs); margin-top: var(--space-xs); }
+    .type-btn { padding: 0.75rem var(--space-sm); border: 1px solid var(--cream-dark); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); text-align: center; cursor: pointer; transition: all var(--duration) var(--ease); background: transparent; font-family: var(--font-sans); }
+    .type-btn:hover, .type-btn.selected { border-color: var(--ink); color: var(--ink); }
+
+    .form-success { display: none; padding: var(--space-lg); border: 1px solid var(--cream-dark); text-align: center; }
+    .form-success h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: var(--space-sm); }
+    .form-success p { font-size: 0.82rem; color: var(--ink-light); line-height: 1.75; }
+
+    @media (max-width: 768px) {
+      .commission-types { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .type-select { grid-template-columns: 1fr; }
+      .commission-wrap { padding: var(--space-lg) var(--space-sm); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">Refaire Archive</a>
+    <ul class="nav__links">
+      <li><a href="archive.html"    class="nav__link">Archive</a></li>
+      <li><a href="series.html"     class="nav__link">The Series</a></li>
+      <li><a href="commission.html" class="nav__link active">Commission</a></li>
+      <li><a href="about.html"      class="nav__link">About</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page">
+    <div class="commission-wrap">
+
+      <header class="commission-header">
+        <p class="label">Bespoke work</p>
+        <h1>Commission</h1>
+        <p>Every commission begins with a conversation. Whether you want to acquire a ready-to-wear Archive piece, have something from your own wardrobe transformed, or commission an entirely original work — Noa works directly with each client before any work begins.</p>
+      </header>
+
+      <section class="commission-types">
+        <div class="commission-type">
+          <h3 class="commission-type__name">Ready to Wear</h3>
+          <p class="commission-type__price">Price upon inquiry</p>
+          <p class="commission-type__desc">Purchase or rental of existing Archive pieces. Available for special events, film and television productions, editorial, and exhibition.</p>
+          <p class="commission-type__timeline">Available now</p>
+        </div>
+        <div class="commission-type">
+          <h3 class="commission-type__name">Rework</h3>
+          <p class="commission-type__price">From $800 — by scope</p>
+          <p class="commission-type__desc">Hand beadwork applied to a garment from your own wardrobe. Send Noa a piece you love and she will transform it. Pricing discussed after initial inquiry.</p>
+          <p class="commission-type__timeline">2.5 – 4 months</p>
+        </div>
+        <div class="commission-type">
+          <h3 class="commission-type__name">Original</h3>
+          <p class="commission-type__price">From $800 — by scope</p>
+          <p class="commission-type__desc">An entirely new piece, designed and beaded by Noa from the ground up. Base garment sourced or provided, vision developed together, timeline agreed upon before work begins.</p>
+          <p class="commission-type__timeline">3 – 6 months</p>
+        </div>
+      </section>
+
+      <section class="commission-form-section">
+        <p class="label">Start here</p>
+        <h2>Begin an inquiry</h2>
+        <p>Fill out the form and Noa will be in touch within 48 hours. No payment is due until you have confirmed all details together.</p>
+
+        <form class="commission-form" id="commissionForm" name="commission-inquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+          <input type="hidden" name="bot-field" />
+          <input type="hidden" name="commission-type" id="commissionTypeField" value="" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="cName">Your name</label>
+              <input class="form-input" type="text" id="cName" name="name" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cEmail">Email</label>
+              <input class="form-input" type="email" id="cEmail" name="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <p class="form-label">Type of commission</p>
+            <div class="type-select">
+              <button type="button" class="type-btn" onclick="selectType(this, 'Ready to Wear')">Ready to Wear</button>
+              <button type="button" class="type-btn" onclick="selectType(this, 'Rework')">Rework</button>
+              <button type="button" class="type-btn" onclick="selectType(this, 'Original')">Original</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cVision">Describe your vision or project</label>
+            <textarea class="form-textarea" id="cVision" name="vision" style="min-height:160px;" placeholder="Tell Noa what you have in mind — the garment, the occasion, colors, references, or anything that feels relevant. There are no wrong answers here."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cTimeline">Do you have a deadline or occasion?</label>
+            <input class="form-input" type="text" id="cTimeline" name="timeline" placeholder="e.g. Event in October, flexible, etc." />
+          </div>
+
+          <button type="submit" class="btn btn--dark" style="align-self:flex-start;min-width:200px;">Send inquiry</button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <h3>Inquiry received.</h3>
+          <p>Noa will be in touch within 48 hours to discuss your commission. Every piece begins with a conversation — she looks forward to it.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__logo">Refaire Archive</p>
+    <nav class="footer__links">
+      <a href="archive.html"    class="footer__link">Archive</a>
+      <a href="series.html"     class="footer__link">The Series</a>
+      <a href="commission.html" class="footer__link">Commission</a>
+      <a href="about.html"      class="footer__link">About</a>
+      <a href="https://instagram.com/refairearchive" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+      <a href="https://tiktok.com/@refairearchive" target="_blank" rel="noopener" class="footer__link">TikTok</a>
+    </nav>
+    <p class="footer__copy">© 2025 Refaire Archive. Noa Omane.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function selectType(btn, value) {
+      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('commissionTypeField').value = value;
+    }
+    document.getElementById('commissionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(this)).toString() })
+      .then(() => { this.style.display = 'none'; document.getElementById('formSuccess').style.display = 'block'; })
+      .catch(() => alert('Something went wrong. Please reach out on Instagram.'));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Refaire Archive — one-of-one hand-beaded textile art pieces by Noa Omane." />
+  <title>Archive — Refaire Archive</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .archive-wrap { padding: var(--space-xl) 0; }
+
+    .archive-header { padding: 0 var(--space-md) var(--space-lg); border-bottom: 1px solid var(--cream-dark); margin-bottom: var(--space-lg); max-width: var(--max-width); margin-left: auto; margin-right: auto; }
+    .archive-header .label { margin-bottom: var(--space-xs); }
+    .archive-header h1 { margin-bottom: var(--space-sm); }
+    .archive-header p { color: var(--ink-light); font-size: 0.825rem; max-width: 52ch; line-height: 1.8; }
+
+    /* Grid */
+    .archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-md); gap: var(--space-md); margin-bottom: var(--space-xl); }
+
+    .archive-card { display: block; cursor: pointer; }
+    .archive-card__img-wrap { overflow: hidden; aspect-ratio: 2 / 3; background-color: var(--cream-dark); margin-bottom: var(--space-sm); position: relative; }
+    .archive-card__img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 0.7s var(--ease); }
+    .archive-card:hover .archive-card__img { transform: scale(1.04); }
+    .archive-card__overlay { position: absolute; inset: 0; background: rgba(26,26,24,0); transition: background var(--duration) var(--ease); display: flex; align-items: center; justify-content: center; }
+    .archive-card:hover .archive-card__overlay { background: rgba(26,26,24,0.15); }
+    .archive-card__cta { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); border: 1px solid var(--cream); padding: 0.6rem 1.25rem; opacity: 0; transform: translateY(6px); transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease); }
+    .archive-card:hover .archive-card__cta { opacity: 1; transform: translateY(0); }
+
+    .archive-card__num { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-ghost); margin-bottom: 0.4rem; }
+    .archive-card__name { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .archive-card__type { font-size: 0.75rem; color: var(--ink-light); }
+
+    /* Piece page */
+    .piece-page { padding-top: var(--nav-height); }
+    .piece-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - var(--nav-height)); }
+
+    .piece-images { position: sticky; top: var(--nav-height); height: calc(100vh - var(--nav-height)); overflow-y: auto; background-color: var(--cream-dark); }
+    .piece-img-main { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; display: block; }
+    .piece-img-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; }
+    .piece-img-thumb { aspect-ratio: 1; object-fit: cover; cursor: pointer; opacity: 0.6; transition: opacity var(--duration) var(--ease); }
+    .piece-img-thumb:hover, .piece-img-thumb.active { opacity: 1; }
+
+    .piece-details { padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-md); }
+    .piece-back { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-ghost); transition: color var(--duration) var(--ease); }
+    .piece-back:hover { color: var(--ink); }
+    .piece-num { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-ghost); }
+    .piece-title { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1; margin: 0.5rem 0; }
+    .piece-subtitle { font-size: 0.8rem; color: var(--ink-light); font-style: italic; font-family: var(--font-serif); }
+    .piece-divider { height: 1px; background-color: var(--cream-dark); }
+    .piece-desc { font-size: 0.85rem; color: var(--ink-light); line-height: 1.8; }
+    .piece-materials-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-ghost); margin-bottom: 0.5rem; }
+    .piece-materials { display: flex; flex-direction: column; gap: 0.35rem; }
+    .piece-materials li { font-size: 0.8rem; color: var(--ink-light); padding-left: 1rem; position: relative; }
+    .piece-materials li::before { content: '—'; position: absolute; left: 0; color: var(--ink-ghost); }
+    .piece-price { font-family: var(--font-serif); font-size: 1rem; color: var(--ink-ghost); font-style: italic; }
+    .piece-actions { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .piece-actions .btn { text-align: center; width: 100%; }
+    .piece-note { font-size: 0.7rem; color: var(--ink-ghost); line-height: 1.6; padding-top: var(--space-xs); border-top: 1px solid var(--cream-dark); }
+
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(26,26,24,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; padding: var(--space-md); opacity: 0; pointer-events: none; transition: opacity var(--duration) var(--ease); }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal { background-color: var(--cream); max-width: 520px; width: 100%; padding: var(--space-lg); position: relative; transform: translateY(12px); transition: transform var(--duration) var(--ease); max-height: 90vh; overflow-y: auto; }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-close { position: absolute; top: var(--space-md); right: var(--space-md); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-ghost); cursor: pointer; background: none; border: none; font-family: var(--font-sans); transition: color var(--duration) var(--ease); }
+    .modal-close:hover { color: var(--ink); }
+    .modal-title { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .modal-sub { font-size: 0.8rem; color: var(--ink-light); margin-bottom: var(--space-md); }
+    .modal-form { display: flex; flex-direction: column; gap: var(--space-md); }
+    .intent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); }
+    .intent-btn { padding: 0.75rem; border: 1px solid var(--cream-dark); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); cursor: pointer; transition: all var(--duration) var(--ease); background: transparent; font-family: var(--font-sans); }
+    .intent-btn.selected, .intent-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+    @media (max-width: 960px) {
+      .archive-grid { grid-template-columns: repeat(2, 1fr); }
+      .piece-layout { grid-template-columns: 1fr; }
+      .piece-images { position: relative; height: auto; top: 0; }
+      .piece-details { padding: var(--space-md) var(--space-sm); }
+    }
+    @media (max-width: 600px) {
+      .archive-grid { grid-template-columns: 1fr; }
+      .intent-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">Refaire Archive</a>
+    <ul class="nav__links">
+      <li><a href="archive.html"    class="nav__link active">Archive</a></li>
+      <li><a href="series.html"     class="nav__link">The Series</a></li>
+      <li><a href="commission.html" class="nav__link">Commission</a></li>
+      <li><a href="about.html"      class="nav__link">About</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ARCHIVE GRID VIEW -->
+  <main class="page archive-wrap" id="archiveView">
+    <header class="archive-header">
+      <p class="label">Wearable textile art</p>
+      <h1>Archive</h1>
+      <p>One-of-one hand-beaded pieces available for purchase, rental, and exhibition. Each piece is made entirely by Noa Omane.</p>
+    </header>
+
+    <div class="archive-grid">
+
+      <!-- No. 001 Metamorph -->
+      <div class="archive-card" onclick="showPiece('metamorph')">
+        <div class="archive-card__img-wrap">
+          <!--
+            Save compressed JPEG as: images/archive/metamorph-main.jpg
+            Resize to 1200px wide, export as JPEG at 70% quality from Preview.
+          -->
+          <img src="images/archive/metamorph-main.jpg" alt="Metamorph" class="archive-card__img" />
+          <div class="archive-card__overlay"><span class="archive-card__cta">View piece</span></div>
+        </div>
+        <p class="archive-card__num">No. 001</p>
+        <h2 class="archive-card__name">Metamorph</h2>
+        <p class="archive-card__type">Hand-beaded butterfly top — Purchase or Rental</p>
+      </div>
+
+      <!-- No. 002 Pale Offering -->
+      <div class="archive-card" onclick="showPiece('pale-offering')">
+        <div class="archive-card__img-wrap">
+          <img src="images/archive/pale-offering-main.jpg" alt="Pale Offering" class="archive-card__img" />
+          <div class="archive-card__overlay"><span class="archive-card__cta">View piece</span></div>
+        </div>
+        <p class="archive-card__num">No. 002</p>
+        <h2 class="archive-card__name">Pale Offering</h2>
+        <p class="archive-card__type">Hand-beaded corset &amp; skirt set — Purchase or Rental</p>
+      </div>
+
+      <!-- No. 003 Quiet Armor -->
+      <div class="archive-card" onclick="showPiece('quiet-armor')">
+        <div class="archive-card__img-wrap">
+          <img src="images/archive/quiet-armor-main.jpg" alt="Quiet Armor" class="archive-card__img" />
+          <div class="archive-card__overlay"><span class="archive-card__cta">View piece</span></div>
+        </div>
+        <p class="archive-card__num">No. 003</p>
+        <h2 class="archive-card__name">Quiet Armor</h2>
+        <p class="archive-card__type">Hand-beaded mini dress — Purchase or Rental</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PIECE DETAIL VIEW (hidden until card clicked) -->
+  <div id="pieceView" style="display:none;">
+
+    <!-- Metamorph -->
+    <div id="piece-metamorph" class="piece-page" style="display:none;">
+      <div class="piece-layout">
+        <div class="piece-images">
+          <img src="images/archive/metamorph-main.jpg" alt="Metamorph" class="piece-img-main" id="main-metamorph" />
+          <div class="piece-img-thumbs">
+            <img src="images/archive/metamorph-main.jpg" alt="" class="piece-img-thumb active" onclick="swap('metamorph', this)" />
+            <img src="images/archive/metamorph-2.jpg"    alt="" class="piece-img-thumb" onclick="swap('metamorph', this)" />
+            <img src="images/archive/metamorph-3.jpg"    alt="" class="piece-img-thumb" onclick="swap('metamorph', this)" />
+          </div>
+        </div>
+        <div class="piece-details">
+          <a href="#" class="piece-back" onclick="showGrid(); return false;">← Archive</a>
+          <div>
+            <p class="piece-num">Embellished Piece No. 001</p>
+            <h1 class="piece-title">Metamorph</h1>
+            <p class="piece-subtitle">Hand-beaded butterfly top</p>
+          </div>
+          <div class="piece-divider"></div>
+          <p class="piece-desc">A butterfly rendered in thousands of hand-placed glass beads — cobalt, glacial blue, silver, iridescent — each one sewn individually over the course of three months. The wings span the body the way a real butterfly holds still: briefly, impossibly. The base is a vintage 2000s corset restructured to carry the weight of the work, its rhinestone-tubed straps catching light the way wings do mid-flight. Lined in pink 100% cotton.</p>
+          <div>
+            <p class="piece-materials-label">Materials &amp; construction</p>
+            <ul class="piece-materials">
+              <li>Vintage 2000s corset base</li>
+              <li>Hand-placed glass seed beads, bugle beads, and crystals</li>
+              <li>Rhinestone chain tubing straps</li>
+              <li>Pink 100% cotton lining</li>
+              <li>Handwork duration: 3 months</li>
+            </ul>
+          </div>
+          <div class="piece-divider"></div>
+          <p class="piece-price">Price upon inquiry</p>
+          <div class="piece-actions">
+            <button class="btn btn--dark" onclick="openModal('Metamorph', 'Purchase')">Inquire to purchase</button>
+            <button class="btn btn--outline" onclick="openModal('Metamorph', 'Rental')">Inquire for rental</button>
+          </div>
+          <p class="piece-note">Available for purchase, rental, and exhibition. Rental inquiries welcome from costume designers, stylists, and production houses.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pale Offering -->
+    <div id="piece-pale-offering" class="piece-page" style="display:none;">
+      <div class="piece-layout">
+        <div class="piece-images">
+          <img src="images/archive/pale-offering-main.jpg" alt="Pale Offering" class="piece-img-main" id="main-pale-offering" />
+          <div class="piece-img-thumbs">
+            <img src="images/archive/pale-offering-main.jpg" alt="" class="piece-img-thumb active" onclick="swap('pale-offering', this)" />
+            <img src="images/archive/pale-offering-2.jpg"    alt="" class="piece-img-thumb" onclick="swap('pale-offering', this)" />
+            <img src="images/archive/pale-offering-3.jpg"    alt="" class="piece-img-thumb" onclick="swap('pale-offering', this)" />
+          </div>
+        </div>
+        <div class="piece-details">
+          <a href="#" class="piece-back" onclick="showGrid(); return false;">← Archive</a>
+          <div>
+            <p class="piece-num">Embellished Piece No. 002</p>
+            <h1 class="piece-title">Pale Offering</h1>
+            <p class="piece-subtitle">Hand-beaded corset &amp; skirt set</p>
+          </div>
+          <div class="piece-divider"></div>
+          <p class="piece-desc">Something ceremonial lives in this piece. A 1950s corset encased in glass beads — white, blue, green, iridescent silver — scattered like light through water. At the center, a rhinestone pear brooch caught in a nest of silver and bugle beads, quietly formal, quietly strange. The straps are hand-strung glass and thread. The skirt — a vintage Oscar de la Renta wedding underskirt — beaded to match, transforming a garment once meant to disappear into something that finally gets to be seen.</p>
+          <div>
+            <p class="piece-materials-label">Materials &amp; construction</p>
+            <ul class="piece-materials">
+              <li>1950s vintage corset base</li>
+              <li>Vintage Oscar de la Renta wedding underskirt</li>
+              <li>Hand-placed glass seed beads, bugle beads, iridescent beads</li>
+              <li>Rhinestone pear brooch centerpiece</li>
+              <li>Hand-strung glass bead and thread straps</li>
+              <li>Teal bugle beads on back clasps</li>
+              <li>Handwork duration: 3.5 months</li>
+            </ul>
+          </div>
+          <div class="piece-divider"></div>
+          <p class="piece-price">Price upon inquiry — sold as a set</p>
+          <div class="piece-actions">
+            <button class="btn btn--dark" onclick="openModal('Pale Offering', 'Purchase')">Inquire to purchase</button>
+            <button class="btn btn--outline" onclick="openModal('Pale Offering', 'Rental')">Inquire for rental</button>
+          </div>
+          <p class="piece-note">Sold as a two-piece set. Available for purchase, rental, and exhibition.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiet Armor -->
+    <div id="piece-quiet-armor" class="piece-page" style="display:none;">
+      <div class="piece-layout">
+        <div class="piece-images">
+          <img src="images/archive/quiet-armor-main.jpg" alt="Quiet Armor" class="piece-img-main" id="main-quiet-armor" />
+          <div class="piece-img-thumbs">
+            <img src="images/archive/quiet-armor-main.jpg" alt="" class="piece-img-thumb active" onclick="swap('quiet-armor', this)" />
+            <img src="images/archive/quiet-armor-2.jpg"    alt="" class="piece-img-thumb" onclick="swap('quiet-armor', this)" />
+          </div>
+        </div>
+        <div class="piece-details">
+          <a href="#" class="piece-back" onclick="showGrid(); return false;">← Archive</a>
+          <div>
+            <p class="piece-num">Embellished Piece No. 003</p>
+            <h1 class="piece-title">Quiet Armor</h1>
+            <p class="piece-subtitle">Hand-beaded mini dress</p>
+          </div>
+          <div class="piece-divider"></div>
+          <p class="piece-desc">Four to five months of work — every surface covered. Gold bugle beads, silver bugle beads, bronze, copper — the whole spectrum of metal laid down in rows that shift and shimmer with movement, the way real armor catches light when a body moves through a room. The chain straps hold the weight of everything beneath them. At the center neckline, a locket brooch that opens and can hold two printed photographs. Lined in black 100% cotton.</p>
+          <div>
+            <p class="piece-materials-label">Materials &amp; construction</p>
+            <ul class="piece-materials">
+              <li>Full coverage hand-placed metal bugle beads</li>
+              <li>Mixed metal chain straps (gold + silver)</li>
+              <li>Antique locket brooch centerpiece — opens to hold two photographs</li>
+              <li>Black 100% cotton lining</li>
+              <li>Handwork duration: 4–5 months</li>
+            </ul>
+          </div>
+          <div class="piece-divider"></div>
+          <p class="piece-price">Price upon inquiry</p>
+          <div class="piece-actions">
+            <button class="btn btn--dark" onclick="openModal('Quiet Armor', 'Purchase')">Inquire to purchase</button>
+            <button class="btn btn--outline" onclick="openModal('Quiet Armor', 'Rental')">Inquire for rental</button>
+          </div>
+          <p class="piece-note">Available for purchase, rental, and exhibition. Rental inquiries welcome from costume designers, stylists, and production houses.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end pieceView -->
+
+  <!-- Inquiry Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">Close ✕</button>
+      <h2 class="modal-title" id="modalTitle">Inquire</h2>
+      <p class="modal-sub">Tell Noa a little about your interest and she'll be in touch within 48 hours.</p>
+      <form class="modal-form" name="archive-inquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="bot-field" />
+        <input type="hidden" name="piece"  id="modalPiece"  value="" />
+        <input type="hidden" name="intent" id="modalIntent" value="" />
+        <div>
+          <p class="form-label" style="margin-bottom:0.5rem;">I am interested in</p>
+          <div class="intent-grid">
+            <button type="button" class="intent-btn selected" id="intentPurchase" onclick="setIntent('Purchase')">Purchase</button>
+            <button type="button" class="intent-btn" id="intentRental" onclick="setIntent('Rental')">Rental</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mName">Your name</label>
+          <input class="form-input" type="text" id="mName" name="name" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mEmail">Email</label>
+          <input class="form-input" type="email" id="mEmail" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mMessage">Tell Noa about your project or occasion</label>
+          <textarea class="form-textarea" id="mMessage" name="message" placeholder="A few details about how you envision wearing or using this piece..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--dark">Send inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p class="footer__logo">Refaire Archive</p>
+    <nav class="footer__links">
+      <a href="archive.html"    class="footer__link">Archive</a>
+      <a href="series.html"     class="footer__link">The Series</a>
+      <a href="commission.html" class="footer__link">Commission</a>
+      <a href="about.html"      class="footer__link">About</a>
+      <a href="https://instagram.com/refairearchive" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+      <a href="https://tiktok.com/@refairearchive" target="_blank" rel="noopener" class="footer__link">TikTok</a>
+    </nav>
+    <p class="footer__copy">© 2025 Refaire Archive. Noa Omane.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    let currentPiece = null;
+
+    function showPiece(id) {
+      document.getElementById('archiveView').style.display = 'none';
+      document.getElementById('pieceView').style.display = 'block';
+      if (currentPiece) document.getElementById('piece-' + currentPiece).style.display = 'none';
+      document.getElementById('piece-' + id).style.display = 'block';
+      currentPiece = id;
+      window.scrollTo(0, 0);
+    }
+
+    function showGrid() {
+      document.getElementById('pieceView').style.display = 'none';
+      if (currentPiece) document.getElementById('piece-' + currentPiece).style.display = 'none';
+      document.getElementById('archiveView').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function swap(piece, thumb) {
+      document.getElementById('main-' + piece).src = thumb.src;
+      thumb.closest('.piece-img-thumbs').querySelectorAll('.piece-img-thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    }
+
+    function openModal(piece, intent) {
+      document.getElementById('modalTitle').textContent = 'Inquire about ' + piece;
+      document.getElementById('modalPiece').value  = piece;
+      document.getElementById('modalIntent').value = intent;
+      document.getElementById('intentPurchase').classList.toggle('selected', intent === 'Purchase');
+      document.getElementById('intentRental').classList.toggle('selected', intent === 'Rental');
+      document.getElementById('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function setIntent(intent) {
+      document.getElementById('modalIntent').value = intent;
+      document.getElementById('intentPurchase').classList.toggle('selected', intent === 'Purchase');
+      document.getElementById('intentRental').classList.toggle('selected', intent === 'Rental');
+    }
+
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>

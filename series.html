@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Making a Million Dollar Wardrobe — a series by Noa Omane of Refaire Archive." />
+  <title>The Series — Refaire Archive</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .series-wrap { max-width: 900px; margin: 0 auto; padding: var(--space-xl) var(--space-md); }
+
+    .series-header { margin-bottom: var(--space-xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--cream-dark); }
+    .series-header .label { margin-bottom: var(--space-sm); }
+    .series-header h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: var(--space-md); }
+    .series-header p { color: var(--ink-light); font-size: 0.875rem; line-height: 1.8; max-width: 56ch; }
+    .series-header p + p { margin-top: var(--space-sm); }
+
+    /* Watch links */
+    .series-watch { margin-bottom: var(--space-xl); }
+    .series-watch .label { display: block; margin-bottom: var(--space-md); }
+
+    .watch-links { display: flex; flex-direction: column; gap: 0; }
+    .watch-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--cream-dark);
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      transition: opacity var(--duration) var(--ease);
+    }
+    .watch-link:first-child { border-top: 1px solid var(--cream-dark); }
+    .watch-link:hover { opacity: 0.5; }
+    .watch-link span { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-ghost); }
+
+    /* Beads / shop section */
+    .series-beads {
+      background-color: var(--cream-dark);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .series-beads .label { margin-bottom: var(--space-sm); }
+    .series-beads h2 { margin-bottom: var(--space-sm); font-size: 1.5rem; }
+    .series-beads p { font-size: 0.875rem; color: var(--ink-light); line-height: 1.8; max-width: 52ch; margin-bottom: var(--space-md); }
+
+    .bead-links { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .bead-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.875rem var(--space-sm);
+      background-color: var(--cream);
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      transition: all var(--duration) var(--ease);
+    }
+    .bead-link:hover { background-color: var(--ink); color: var(--cream); }
+    .bead-link span { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .coming-soon-note {
+      font-size: 0.75rem;
+      color: var(--ink-ghost);
+      font-style: italic;
+      font-family: var(--font-serif);
+      margin-top: var(--space-sm);
+    }
+
+    /* Manifesto */
+    .series-manifesto { margin-bottom: var(--space-xl); }
+    .series-manifesto .label { display: block; margin-bottom: var(--space-md); }
+    .series-manifesto blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 52ch;
+      padding-left: var(--space-md);
+      border-left: 1px solid var(--cream-dark);
+    }
+
+    @media (max-width: 640px) {
+      .series-wrap { padding: var(--space-lg) var(--space-sm); }
+      .series-beads { padding: var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">Refaire Archive</a>
+    <ul class="nav__links">
+      <li><a href="archive.html"    class="nav__link">Archive</a></li>
+      <li><a href="series.html"     class="nav__link active">The Series</a></li>
+      <li><a href="commission.html" class="nav__link">Commission</a></li>
+      <li><a href="about.html"      class="nav__link">About</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page">
+    <div class="series-wrap">
+
+      <header class="series-header">
+        <p class="label">A series by Noa Omane</p>
+        <h1>Making a Million<br>Dollar Wardrobe</h1>
+        <p>After the 1929 crash, people made their own clothes. In the 1950s and 60s, sewing patterns were how a woman dressed herself beautifully on nothing. This series is that impulse, updated — using glass beads instead of fabric, and a camera instead of a pattern book.</p>
+        <p>Each episode follows the process of hand-beading a garment from base to finished piece — showing the materials, the method, the hours, and the result. A $10,000 look built for under $100 in materials. The goal is not to sell you the piece. The goal is to show you how to make your own.</p>
+      </header>
+
+      <!-- Watch -->
+      <section class="series-watch">
+        <span class="label">Watch the series</span>
+        <div class="watch-links">
+          <a href="https://tiktok.com/@refairearchive" target="_blank" rel="noopener" class="watch-link">
+            TikTok <span>@refairearchive →</span>
+          </a>
+          <a href="https://instagram.com/refairearchive" target="_blank" rel="noopener" class="watch-link">
+            Instagram <span>@refairearchive →</span>
+          </a>
+          <a href="https://youtube.com/@refairearchive" target="_blank" rel="noopener" class="watch-link">
+            YouTube <span>@refairearchive →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Bead shop -->
+      <section class="series-beads">
+        <p class="label">Shop the materials</p>
+        <h2>Get the beads.</h2>
+        <p>Every bead used in the series is linked below. These are the exact same glass seed beads, bugle beads, and crystals Noa uses — sourced for quality, color range, and price. You can start your own wardrobe for under $100.</p>
+
+        <div class="bead-links">
+          <!--
+            LINK PLACEHOLDERS — replace href values with your actual TikTok Shop affiliate links
+            once your account is approved and you've received your bead order.
+            Add or remove items as needed.
+          -->
+          <a href="#" class="bead-link">
+            Glass seed beads — mixed colors <span>Shop →</span>
+          </a>
+          <a href="#" class="bead-link">
+            Bugle beads — gold &amp; silver <span>Shop →</span>
+          </a>
+          <a href="#" class="bead-link">
+            Crystal accent beads <span>Shop →</span>
+          </a>
+          <a href="#" class="bead-link">
+            Beading needles &amp; thread <span>Shop →</span>
+          </a>
+        </div>
+        <p class="coming-soon-note">Affiliate links active soon — series launches when the beads arrive.</p>
+      </section>
+
+      <!-- Manifesto -->
+      <section class="series-manifesto">
+        <span class="label">The idea</span>
+        <blockquote>
+          "You don't need a fashion budget. You need patience, glass beads, and the willingness to spend a Saturday on something that will last forever."
+          <br><br>— Noa Omane
+        </blockquote>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__logo">Refaire Archive</p>
+    <nav class="footer__links">
+      <a href="archive.html"    class="footer__link">Archive</a>
+      <a href="series.html"     class="footer__link">The Series</a>
+      <a href="commission.html" class="footer__link">Commission</a>
+      <a href="about.html"      class="footer__link">About</a>
+      <a href="https://instagram.com/refairearchive" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+      <a href="https://tiktok.com/@refairearchive" target="_blank" rel="noopener" class="footer__link">TikTok</a>
+    </nav>
+    <p class="footer__copy">© 2025 Refaire Archive. Noa Omane.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
